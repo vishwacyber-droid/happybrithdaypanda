@@ -1,0 +1,324 @@
+import React, { useState, useEffect } from 'react';
+import { Heart } from 'lucide-react';
+
+export default function BirthdayWebsite() {
+  const [showSurprise, setShowSurprise] = useState(false);
+  const [confetti, setConfetti] = useState([]);
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const [timelineImages, setTimelineImages] = useState({});
+  const [galleryImages, setGalleryImages] = useState({});
+  const [letterText, setLetterText] = useState(`Every moment with you is a blessing. You bring joy, love, and laughter into my life. I cherish every memory we've created together, and I look forward to building a thousand more with you.\n\nYou are my greatest gift, my home, and my forever. Today we celebrate the day you came into this world, but for me, it's a celebration of the most wonderful person I've ever known.\n\nHappy Birthday to my love, my inspiration, and my everything. ❤️`);
+  const [creatorName, setCreatorName] = useState('');
+  const [nameSet, setNameSet] = useState(false);
+
+  const timelineItems = [
+    { title: '👶 Born', description: 'The day the world became brighter. Click to add your baby photo!' },
+    { title: '🎠 Childhood Memories', description: 'Full of wonder, joy, and endless possibilities. Your cute childhood moments!' },
+    { title: '📚 School Days', description: 'Learning and growing. Add your favorite school photo here!' },
+    { title: '🎓 College Days', description: 'Finding yourself and chasing dreams. Your college adventures!' },
+    { title: '💑 The Day I Met You', description: 'The moment my life changed forever. The day everything became perfect.' },
+    { title: '🌹 Our Favorite Memory', description: 'The moment we knew we were meant to be. Share our special moment!' },
+    { title: '👑 Today – The Queen\'s Birthday', description: 'Celebrating YOU on your special day. You are my everything.' }
+  ];
+
+  useEffect(() => {
+    const name = prompt('What\'s your name?', 'You');
+    if (name) {
+      setCreatorName(name);
+    }
+    setNameSet(true);
+  }, []);
+
+  const triggerSurprise = () => {
+    setShowSurprise(true);
+    
+    // Create confetti
+    const newConfetti = Array.from({ length: 50 }, (_, i) => ({
+      id: i,
+      left: Math.random() * 100,
+      delay: Math.random() * 0.1,
+      duration: Math.random() * 0.5 + 2,
+      color: ['#ffb3d9', '#e8d4f8', '#ffd4b4', '#fff5e6'][Math.floor(Math.random() * 4)]
+    }));
+    setConfetti(newConfetti);
+    
+    setTimeout(() => setConfetti([]), 3000);
+  };
+
+  const handleTimelineImageChange = (index, e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        setTimelineImages(prev => ({
+          ...prev,
+          [index]: event.target.result
+        }));
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleGalleryImageChange = (index, e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        setGalleryImages(prev => ({
+          ...prev,
+          [index]: event.target.result
+        }));
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const FloatingHearts = () => (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      {[...Array(9)].map((_, i) => (
+        <div
+          key={i}
+          className="absolute text-2xl opacity-30 animate-float"
+          style={{
+            left: `${(i + 1) * 10}%`,
+            animation: `float 6s infinite ease-in`,
+            animationDelay: `${i * 0.3}s`
+          }}
+        >
+          ❤️
+        </div>
+      ))}
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-pink-50 via-purple-100 to-blue-50 overflow-hidden">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap');
+        
+        body { font-family: 'Poppins', sans-serif; }
+        .playfair { font-family: 'Playfair Display', serif; }
+        .vibes { font-family: 'Great Vibes', cursive; }
+        
+        @keyframes float {
+          0% { bottom: -50px; opacity: 0; transform: translateX(0); }
+          10% { opacity: 0.3; }
+          90% { opacity: 0.3; }
+          100% { bottom: 100vh; opacity: 0; transform: translateX(50px); }
+        }
+        
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes twinkle {
+          0%, 100% { opacity: 0.4; }
+          50% { opacity: 1; }
+        }
+        
+        .animate-float { animation: float 6s infinite ease-in; }
+        .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+        .animate-twinkle { animation: twinkle 3s infinite; }
+      `}</style>
+
+      {/* Music Toggle */}
+      <button
+        onClick={() => setMusicPlaying(!musicPlaying)}
+        className="fixed top-5 right-5 z-50 w-12 h-12 rounded-full bg-white/90 border-2 border-pink-300 flex items-center justify-center text-2xl hover:scale-110 transition-transform shadow-lg hover:shadow-xl"
+        title="Toggle music"
+      >
+        🎵
+      </button>
+
+      {/* Hero Section */}
+      <section className="relative min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-pink-100 to-purple-100 text-center px-4 overflow-hidden">
+        <FloatingHearts />
+        <div className="relative z-10 animate-fade-in-up">
+          <h1 className="playfair text-6xl md:text-7xl text-pink-600 mb-4 drop-shadow-lg">
+            Happy Birthday My Love ❤️
+          </h1>
+          <p className="text-xl md:text-2xl text-purple-700 mb-8 max-w-2xl font-light tracking-wide">
+            From the day you were born, the world became more beautiful.
+          </p>
+          <button
+            onClick={() => document.getElementById('timeline').scrollIntoView({ behavior: 'smooth' })}
+            className="inline-block px-10 py-4 bg-gradient-to-r from-pink-300 to-purple-300 text-white rounded-full font-semibold text-lg hover:shadow-2xl hover:-translate-y-1 transition-all"
+          >
+            See Our Journey
+          </button>
+        </div>
+      </section>
+
+      {/* Timeline Section */}
+      <section id="timeline" className="py-20 px-4 max-w-3xl mx-auto">
+        <h2 className="playfair text-4xl md:text-5xl text-pink-600 text-center mb-16 animate-fade-in-up">
+          Our Journey Together ✨
+        </h2>
+        
+        <div className="relative">
+          <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-pink-300 to-purple-300 opacity-50 -translate-x-1/2" />
+          
+          {timelineItems.map((item, index) => (
+            <div key={index} className={`mb-12 animate-fade-in-up ${index % 2 === 0 ? 'mr-auto w-5/12 pr-8 text-right' : 'ml-auto w-5/12 pl-8'}`} style={{ animationDelay: `${index * 0.2}s` }}>
+              <div className="absolute left-1/2 top-2 w-6 h-6 bg-white border-4 border-pink-300 rounded-full -translate-x-1/2 shadow-lg" />
+              
+              <div className="bg-white p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all">
+                <h3 className="playfair text-2xl text-pink-600 mb-3">{item.title}</h3>
+                
+                <div
+                  onClick={() => document.getElementById(`timelineFile${index}`).click()}
+                  className="w-full h-64 bg-gradient-to-br from-pink-100 to-purple-100 rounded-lg border-2 border-dashed border-pink-300 flex items-center justify-center mb-4 cursor-pointer hover:border-pink-600 transition-colors"
+                >
+                  {timelineImages[index] ? (
+                    <img src={timelineImages[index]} alt="Memory" className="w-full h-full object-cover rounded-lg" />
+                  ) : (
+                    <span className="text-pink-600 text-sm font-medium">+ Click to add photo</span>
+                  )}
+                </div>
+                
+                <textarea
+                  defaultValue={item.description}
+                  className="w-full p-3 border border-purple-200 rounded-lg text-gray-700 text-sm resize-none focus:outline-none focus:border-pink-400"
+                  rows="3"
+                />
+                
+                <input
+                  type="file"
+                  id={`timelineFile${index}`}
+                  accept="image/*"
+                  onChange={(e) => handleTimelineImageChange(index, e)}
+                  className="hidden"
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Gallery Section */}
+      <section className="py-20 px-4 bg-gradient-to-b from-purple-50 to-blue-50">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="playfair text-4xl md:text-5xl text-pink-600 text-center mb-16 animate-fade-in-up">
+            Beautiful Memories 📸
+          </h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[...Array(6)].map((_, i) => (
+              <div key={i} className="relative rounded-lg overflow-hidden h-80 cursor-pointer group animate-fade-in-up" style={{ animationDelay: `${i * 0.15}s` }}>
+                <div
+                  onClick={() => document.getElementById(`galleryFile${i}`).click()}
+                  className="absolute inset-0 bg-gradient-to-br from-pink-100 to-purple-100 border-2 border-dashed border-pink-300 flex items-center justify-center group-hover:border-pink-600 group-hover:bg-gradient-to-br group-hover:from-pink-200 group-hover:to-purple-200 transition-all"
+                >
+                  {galleryImages[i] ? (
+                    <img src={galleryImages[i]} alt="Memory" className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="text-center">
+                      <div className="text-5xl mb-2">📸</div>
+                      <p className="text-pink-600 text-sm font-medium">Click to add</p>
+                    </div>
+                  )}
+                </div>
+                
+                <div className="absolute inset-0 bg-pink-600/70 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center rounded-lg">
+                  <p className="text-white font-semibold text-lg">Click to enlarge</p>
+                </div>
+                
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                  <input
+                    type="text"
+                    defaultValue={`Memory ${i + 1}`}
+                    className="w-full bg-transparent text-white text-center text-sm outline-none"
+                  />
+                </div>
+                
+                <input
+                  type="file"
+                  id={`galleryFile${i}`}
+                  accept="image/*"
+                  onChange={(e) => handleGalleryImageChange(i, e)}
+                  className="hidden"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Love Letter Section */}
+      <section className="py-20 px-4 max-w-4xl mx-auto">
+        <h2 className="playfair text-4xl md:text-5xl text-pink-600 text-center mb-16 animate-fade-in-up">
+          A Love Letter ❤️
+        </h2>
+        
+        <div className="relative bg-white p-12 rounded-lg shadow-xl">
+          <div className="absolute top-6 left-1/2 -translate-x-1/2 text-3xl text-pink-300">✦</div>
+          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-3xl text-pink-300">✦</div>
+          
+          <h3 className="vibes text-5xl text-pink-600 text-center mb-8 tracking-wider">
+            My Dearest
+          </h3>
+          
+          <textarea
+            value={letterText}
+            onChange={(e) => setLetterText(e.target.value)}
+            className="w-full min-h-96 p-6 border border-purple-200 rounded-lg vibes text-2xl text-pink-600 resize-none focus:outline-none focus:border-pink-400 bg-orange-50"
+          />
+        </div>
+      </section>
+
+      {/* Surprise Section */}
+      <section className="py-20 px-4 bg-gradient-to-b from-pink-50 to-purple-100">
+        <div className="max-w-2xl mx-auto text-center animate-fade-in-up">
+          <h2 className="playfair text-4xl md:text-5xl text-pink-600 mb-12">
+            A Little Surprise 🎁
+          </h2>
+          
+          {!showSurprise ? (
+            <button
+              onClick={triggerSurprise}
+              className="px-12 py-6 bg-gradient-to-r from-pink-300 to-purple-300 text-white rounded-full font-bold text-2xl hover:scale-105 transition-transform shadow-lg hover:shadow-2xl"
+            >
+              Click for a Surprise 🎁
+            </button>
+          ) : (
+            <div className="vibes text-5xl text-pink-600 animate-fade-in-up">
+              I love you more every single day. 💕
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Confetti */}
+      {confetti.map((item) => (
+        <div
+          key={item.id}
+          className="fixed w-2.5 h-2.5 pointer-events-none"
+          style={{
+            left: `${item.left}%`,
+            top: 0,
+            background: item.color,
+            animation: `float ${item.duration}s linear forwards`,
+            animationDelay: `${item.delay}s`,
+            zIndex: 9999
+          }}
+        />
+      ))}
+
+      {/* Footer */}
+      <footer className="relative py-12 px-4 bg-gradient-to-r from-purple-100 to-blue-100 text-center text-purple-700">
+        <div className="absolute inset-0 flex justify-around opacity-60 pointer-events-none">
+          {[...Array(4)].map((_, i) => (
+            <span key={i} className="text-2xl animate-twinkle" style={{ animationDelay: `${i * 0.5}s` }}>
+              ✨
+            </span>
+          ))}
+        </div>
+        
+        <p className="relative z-10">
+          Made with ❤️ by <span className="font-semibold">{creatorName || 'You'}</span>
+        </p>
+      </footer>
+    </div>
+  );
+}
